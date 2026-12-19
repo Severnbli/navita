@@ -26,10 +26,9 @@ modified source files.
   missing from the upstream translation or still in English were added, and
   upstream strings that were wrong, outdated or too long for phone screens were
   replaced, from translations/ru/ by scripts/merge-translations.py.
-- 2026-11-06 – UI/Web/src/main.ts, UI/Web/src/assets/langs/en.json and
-  UI/Web/src/app/manga-reader/_components/manga-reader/manga-reader.component.html:
-  texts that could not be translated (the built-in table messages and the
-  "Layout Mode" label of the manga reader) now use translation keys.
+- 2026-11-06 – UI/Web/src/main.ts and UI/Web/src/assets/langs/en.json:
+  the built-in table messages now use translation keys. Since Kavita 0.9.2,
+  the manga reader's "Layout Mode" label is translated upstream.
 
 Only the web UI (/kavita/wwwroot) and the server translations (/kavita/I18N)
 are replaced. Everything else in this image is taken unchanged from the

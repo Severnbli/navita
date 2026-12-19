@@ -12,7 +12,7 @@ It is the official `jvmilazz0/kavita` image of the same version with the web UI 
 
 - Book reader, scroll layout: footnote and other anchor links now scroll to the target, and back links return to the reference instead of the start of the chapter.
 - Complete Russian translation of the web UI and the server (error messages and emails). Strings that Kavita has not translated yet are filled in, and upstream strings that are wrong, outdated or too long for phone screens are replaced.
-- Texts that Kavita does not translate at all (table messages such as "No data to display", the manga reader's "Layout Mode") use translation keys.
+- Built-in table messages such as "No data to display" use translation keys. The manga reader's "Layout Mode" label is translated upstream since Kavita 0.9.2.
 
 ## How it is built
 
