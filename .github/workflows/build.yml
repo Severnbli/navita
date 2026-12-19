@@ -55,7 +55,12 @@ jobs:
           base="$BASE_REPO@$digest"
           base_version=$(docker run --rm --platform linux/amd64 --entrypoint cat "$base" /kavita/Kavita.Server.deps.json \
             | jq -r '[.. | objects | .["Kavita.Common.dll"]? // empty | .assemblyVersion] | first')
-          if [ "$base_version" != "$version" ]; then
+          # Kavita can omit a zero revision from release tags, while .NET assembly versions include it.
+          expected_version="$version"
+          if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            expected_version="$version.0"
+          fi
+          if [ "$base_version" != "$expected_version" ]; then
             echo "::error::Latest release is $tag, but $BASE_REPO:latest is $base_version. Not building a mismatched image."
             exit 1
           fi
